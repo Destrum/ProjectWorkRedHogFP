@@ -17,7 +17,10 @@ void AMonster::BeginPlay()
 {
 	Super::BeginPlay();
 	AMonster_AIController* MonsterAIController = Cast<AMonster_AIController>(GetController());
-
+	if (!MonsterAIController)
+	{
+		return;
+	}
 	SightRadiusDebug = MonsterAIController->SightRadiusVariable;
 }
 
